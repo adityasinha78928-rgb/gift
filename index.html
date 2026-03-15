@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for You ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Falling Rose Petals */
+        .petal {
+            position: absolute;
+            background-color: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #d90429; /* Deep Red */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        /* Top Flap */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            z-index: 3;
+            border-top: 110px solid #ef233c; /* Lighter Red */
+            border-right: 160px solid transparent;
+            border-left: 160px solid transparent;
+            top: 0;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Bottom & Sides */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            border-top: 110px solid transparent;
+            border-right: 160px solid #ff4d6d;
+            border-bottom: 110px solid #ff4d6d;
+            border-left: 160px solid #ff4d6d;
+            bottom: 0;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* The Paper/Letter */
+        .letter {
+            position: absolute;
+            left: 5%;
+            bottom: 10px;
+            width: 90%;
+            height: 85%;
+            background: #ffffff;
+            text-align: center;
+            padding: 25px 15px;
+            box-sizing: border-box;
+            transition: 0.6s all ease-in-out;
+            z-index: 1;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d90429;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: #2b2d42;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #d90429;
+        }
+
+        /* Interaction: Open State */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-130px);
+            z-index: 4;
+            height: 110%;
+        }
+
+        .tap-instruction {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: #ef233c;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.95); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+    <div class="envelope">
+        <div class="letter">
+            <h2>Happy Birthday!</h2>
+            <p>To my favorite person in the world...</p>
+            <p>May your day be as beautiful and sweet as you are.</p>
+            <div class="signature">Forever Yours,<br>Aditya Prakash</div>
+        </div>
+    </div>
+    <div class="tap-instruction">TAP TO UNWRAP YOUR GIFT 🎁</div>
+</div>
+
+<script>
+    // Create falling petals
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.innerHTML = '🌸'; // Petal emoji for a soft look
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.fontSize = Math.random() * 15 + 10 + 'px';
+        petal.style.animationDuration = Math.random() * 3 + 3 + 's';
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+            petal.remove();
+        }, 5000);
+    }
+
+    setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
